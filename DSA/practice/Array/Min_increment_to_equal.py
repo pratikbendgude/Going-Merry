@@ -31,7 +31,16 @@ if __name__ == "__main__":
     print(minOps(arr, k))
 
 
-"""[Expected Approach] Make Every Element Equal to the Maximum - O(n) Time and O(1) Space"""
+"""[Expected Approach] Make Every Element Equal to the Maximum - O(n) Time and O(1) Space
+    The idea is to make every element equal to the maximum element of the array. Since we are only allowed to increment elements, no element can be reduced, so the final value cannot be smaller than the current maximum. 
+
+    Find the maximum element in the array.
+    Traverse the array.
+    For each element, check whether the difference between the maximum element and the current element is divisible by k.
+    If any difference is not divisible by k, return -1.
+    Otherwise, add the required operations for the current element.
+    Return the total number of operations
+"""
 
 def minOps(arr, k):
     maxVal = max(arr)
