@@ -36,3 +36,24 @@ def cost(arr):
 if __name__ == "__main__":
     a = [4, 3, 2]
     print(cost(a))
+
+
+
+"""[Expected Approach] Greedy Approach - Time O(n) and Space O(1)
+
+    The idea is to always pick the minimum value as part of the pair and remove larger value. 
+    This minimizes cost of reducing array to size 1.
+"""
+
+# Function to check if two arrays are disjoint
+def cost(arr: list[int]) -> int:
+    n = len(arr)
+
+    # Minimum cost is n-1 multiplied with minimum element.
+    return ((n - 1) * min(arr))
+
+
+# driver code
+if __name__ == "__main__":
+    arr = [ 4, 3, 2 ]
+    print(cost(arr))
