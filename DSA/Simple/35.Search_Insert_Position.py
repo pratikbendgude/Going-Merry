@@ -89,5 +89,30 @@ use Binary Search to find the target or determine its correct insertion position
 
 After iteration 2:
 - `left = 1`
-- `right = 0
+- `right = 0`
+- Loop terminates.
+
+**Output:** `1`
+
+### Key Points
+- Binary Search works on sorted arrays.
+- `left` represents the beginning of the search range.
+- `right` represents the end of the search range.
+- `mid` represents the middle index.
+- Use `left = mid + 1` when searching right.
+- Use `right = mid - 1` when searching left.
+- Loop condition: `left <= right`.
+- If the target isn't found, return `left`, not `mid`.
+- `left` points to the correct insertion position when the search ends.
+
+### Complexity
+- **Time:** O(log n) — search space is halved each iteration.
+- **Auxiliary Space:** O(1) — iterative implementation.
+
+### Pattern to Remember
+**Sorted array + O(log n) requirement → Binary Search.**
+
+**Important distinction:**
+- Exact search: Return the target's index.
+- Search Insert Position: Return the target's index if found, otherwise return the final `left` position.
 """
