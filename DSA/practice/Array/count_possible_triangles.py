@@ -3,7 +3,7 @@
 
 
 
-""""""
+"""[Naive Approach] Checking all Triplets - O(n^3) Time and O(1) Space"""
 
 def countTriangles(arr):
     res = 0
