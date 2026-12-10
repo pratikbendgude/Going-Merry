@@ -25,3 +25,34 @@ def countTriangles(arr):
 if __name__ == "__main__":
     arr = [4, 6, 3, 7]
     print(countTriangles(arr))
+
+
+"""[Better Approach] Using Binary Search - O((n^2)*log n) Time and O(1) Space"""
+
+
+from bisect import bisect_left
+
+def countTriangles(arr):
+    res = 0
+
+    # Sort the array to apply the 
+    # triangle inequality efficiently
+    arr.sort()
+
+    # Iterate through pairs of sides (arr[i], arr[j])
+    for i in range(len(arr)):
+        for j in range(i + 1, len(arr)):
+
+            # Find the first index where the 
+            # sum of two sides is not valid
+            k = bisect_left(arr, arr[i] + arr[j], j + 1)
+
+            # Count the number of valid third sides
+            cnt = k - j - 1
+            res += cnt
+
+    return res
+
+if __name__ == "__main__":
+    arr = [4, 6, 3, 7]
+    print(countTriangles(arr))
