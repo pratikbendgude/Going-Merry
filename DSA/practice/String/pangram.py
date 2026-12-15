@@ -29,3 +29,28 @@ if __name__ == "__main__":
         print("true")
     else:
         print("false")
+
+
+
+def checkPangram(s):
+
+    # Mark the letters present in the string
+    vis = [False] * 26
+
+    for c in s:
+
+        # Mark uppercase letters
+        if 'A' <= c <= 'Z':
+            vis[ord(c) - ord('A')] = True
+
+        # Mark lowercase letters
+        elif 'a' <= c <= 'z':
+            vis[ord(c) - ord('a')] = True
+
+    # Check if all letters are present
+    return all(vis)
+
+
+if __name__ == "__main__":
+    s = "The quick brown fox jumps over the lazy dog"
+    print("true" if checkPangram(s) else "false")
