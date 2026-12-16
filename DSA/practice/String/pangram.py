@@ -30,7 +30,15 @@ if __name__ == "__main__":
     else:
         print("false")
 
+"""[Expected Approach] Using Visited Array - O(n) Time and O(26) Space
 
+The idea is to create a visited array of size 26 to keep track of the letters present in the string.
+
+    Traverse the string and mark each letter in the visited array. 
+    Uppercase and lowercase letters are treated as the same letter, so A and a are mapped to index 0, while Z and z are mapped to index 25.
+    After traversing the string, check all 26 positions of the visited array. 
+    If any position is not marked, return false. Otherwise, return true.
+"""
 
 def checkPangram(s):
 
