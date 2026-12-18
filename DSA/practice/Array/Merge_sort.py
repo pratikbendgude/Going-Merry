@@ -28,8 +28,6 @@ def merge(left, right):
           k+=1
      return arr
 
-def mul(a,b):
-     return a*b
 
 def Merge_sort(arr):
      size = len(arr)
